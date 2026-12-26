@@ -1,0 +1,5 @@
+Nguồn dữ liệu từ điển
+- Nghĩa tiếng Việt và ví dụ: Free Vietnamese Dictionary Project, Hồ Ngọc Đức (GPL), bản anhviet109K.
+- Định nghĩa tiếng Anh: WordNet 3.1, Copyright Princeton University. All rights reserved. Provided "as is" without warranty. https://wordnet.princeton.edu/license-and-commercial-use
+- Phiên âm: ipa-dict, Copyright (c) 2016 dohliam, MIT License. https://github.com/open-dict-data/ipa-dict
+Các tệp .json ở đây đã được rút gọn, chia theo hai hoặc ba chữ cái đầu. Dữ liệu Anh-Việt đã chỉnh sửa giữ nguyên giấy phép GPL.

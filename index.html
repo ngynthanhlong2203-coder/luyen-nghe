@@ -23,7 +23,7 @@ h2{font-size:24px;line-height:1.2;margin:24px 0 12px}.grid{display:grid;grid-tem
 .th{position:relative;background:#0c0a0a;aspect-ratio:16/10}.th img{width:100%;height:100%;object-fit:cover;display:block}.th span{position:absolute;left:10px;top:10px;background:var(--yel);color:#171313;font-weight:700;border-radius:6px;padding:2px 10px;font-size:15px}
 .in{padding:14px 18px;display:grid;align-content:center;gap:4px}.in h3{margin:0;font-size:20px;line-height:1.2}.in>p{margin:0 0 6px;color:var(--soft);font-size:15px}
 .pr{display:grid;grid-template-columns:62px minmax(0,1fr) 42px;align-items:center;gap:8px;font-size:14px}.pr i{height:9px;border-radius:9px;background:var(--line);overflow:hidden}.pr i i{display:block;background:var(--red)}.pr b{text-align:right;font-variant-numeric:tabular-nums}
-@media(max-width:560px){.logo{height:42px;margin-right:auto}.ls{grid-template-columns:minmax(0,1fr)}.th{aspect-ratio:16/9}nav{margin-top:18px}}
+@media(max-width:560px){.dbtn{order:3;width:100%;justify-content:center}.logo{height:42px;margin-right:auto}.ls{grid-template-columns:minmax(0,1fr)}.th{aspect-ratio:16/9}nav{margin-top:18px}}
 @media(max-width:389px){.logo{height:36px}}
 .dbtn{display:flex;align-items:center;gap:7px;min-height:48px;padding:0 13px;border:2px solid #fff;border-radius:8px;background:#7a0e12;color:#fff;font-weight:600;font-size:14px}
 #dict{width:min(680px,calc(100vw - 24px));height:min(640px,calc(100dvh - 32px));padding:0;border:2px solid var(--blk);border-radius:14px;background:var(--bg);color:var(--ink);overflow:hidden}#dict[open]{display:flex;flex-direction:column}#dict::backdrop{background:#000a}
@@ -38,6 +38,7 @@ h2{font-size:24px;line-height:1.2;margin:24px 0 12px}.grid{display:grid;grid-tem
 .dc ol{grid-column:1/-1;margin:0;padding-left:1.3em}.dc li{margin:6px 0 0}.dc li::marker{color:var(--soft)}.dc strong{font-weight:600;font-size:17px}.dc .ex{display:block;color:var(--soft);font-style:italic;font-size:15px}.dc .en{grid-column:1/-1;margin:6px 0 0;font-size:15px}
 .dsv{min-height:44px;min-width:88px;border-radius:8px;border:2px solid var(--red);background:var(--red);color:#fff;font-weight:600;font-size:15px;align-self:start;padding:0 12px}.dsv.on{background:none;color:var(--ok);border-color:currentColor}
 .src{font-size:13px;color:var(--soft);margin:0}.src a{color:inherit}
+#dict .top button,#dict .top h2{white-space:nowrap}@media(max-width:480px){#dict .top{padding:8px 6px 8px 12px;gap:6px}#dict .top h2{font-size:17px}#dict .top h2 svg{display:none}#dict .top button{padding:0 9px}#dform{margin:12px 10px 2px}#dres{padding:10px 10px 16px}.dc{padding:11px 12px}}
 
 </style>
 </head><body>
@@ -80,7 +81,7 @@ for(const o of vi?vi.out:[])add(o.p).m.push(...o.m);
 for(const x of en||[])for(const m of x.meanings||[]){const k=POS[m.partOfSpeech]?m.partOfSpeech:'phrase',c=cards[k]||(!vi&&add(k));if(c&&!c.d&&m.definitions[0]){c.d=m.definitions[0].definition;c.de=(m.definitions.find(z=>z.example)||{}).example||''}}
 let tr='';if(!vi){try{const j=await get('https://api.mymemory.translated.net/get?langpair=en|vi&q='+encodeURIComponent(w));const t=j&&j.responseData&&j.responseData.translatedText;if(t&&t.toLowerCase()!==w&&!/^(MYMEMORY|INVALID|PLEASE)/i.test(t))tr=t}catch(e){net++}}
 let L=Object.values(cards);if(tr){if(L.length)L[0].m.unshift({m:tr,ex:'',tr:1});else L=[{w,p:w.includes(' ')?'phrase':'',m:[{m:tr,ex:'',tr:1}],d:'',de:''}]}
-const res={L,uk:ip(snd.uk&&snd.uk.text)||any,us:ip(snd.us&&snd.us.text)||any,ua:snd.uk&&snd.uk.audio,sa:snd.us&&snd.us.audio,vi:!!vi,en:!!en,fail:!L.length&&net>0};if(!res.fail)memo[w]=res;return res};
+const res={L,uk:ip(snd.uk&&snd.uk.text)||any,us:ip(snd.us&&snd.us.text)||(snd.uk&&snd.uk.text?'':any),ua:snd.uk&&snd.uk.audio,sa:snd.us&&snd.us.audio,vi:!!vi,en:!!en,fail:!L.length&&net>0};if(!res.fail)memo[w]=res;return res};
 const say=(w,l)=>{const u=aud[w+l],tts=()=>{try{const s=new SpeechSynthesisUtterance(w);s.lang=l==='uk'?'en-GB':'en-US';speechSynthesis.cancel();speechSynthesis.speak(s)}catch(e){}};if(u)new Audio(u).play().catch(tts);else tts()};
 const has=c=>book.some(b=>b.w===c.w&&b.p===c.p),pos=p=>POS[p]?T(...POS[p]):'';
 const head=(c,uk,us)=>`<div class="dh"><b>${esc(c.w)}</b>${pos(c.p)?`<em>${pos(c.p)}</em>`:''}<button type="button" data-say="uk" aria-label="${T('Nghe giọng Anh','British audio')}"><small>UK</small>${uk?`/${esc(uk)}/`:''}${ic('vol')}</button><button type="button" data-say="us" aria-label="${T('Nghe giọng Mỹ','American audio')}"><small>US</small>${us?`/${esc(us)}/`:''}${ic('vol')}</button></div>`;
@@ -101,7 +102,7 @@ $('dres').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b
 const i=+b.closest('.dc').dataset.i,c=list[i];if(b.dataset.say){say(c.w,b.dataset.say);return}
 if('del'in b.dataset){book.splice(i,1);keep();draw();return}
 if(has(c))book=book.filter(x=>!(x.w===c.w&&x.p===c.p));else book.unshift({w:c.w,p:c.p,t:(c.m[0]||{m:c.d}).m,e:(c.m[0]||{}).ex||c.de||'',uk:c.uk,us:c.us});keep();const on=has(c);b.classList.toggle('on',on);b.textContent=on?T('Đã lưu','Saved'):'+ '+T('Lưu','Save');$('dt2').textContent=T('Sổ tay','Notebook')+(book.length?` (${book.length})`:'')};
-return{open(w){onOpen();tab=1;$('dq').value=w?w.replace(/[.,!?]+$/,''):'';if(!box.open)box.showModal();draw();$('dq').focus();$('dq').select()}}};
+return{open(w){onOpen();tab=1;$('dq').value=w?w.replace(/[.,!?]+$/,'').replace(/'(s|ve|re|ll|d|m)$/i,''):'';if(!box.open)box.showModal();draw();$('dq').focus();$('dq').select()}}};
 
 const probe=document.createElement('i');probe.style.cssText='position:absolute;visibility:hidden;color:var(--dot);background:light-dark(#fff,#000)';document.body.append(probe);
 const wave=(el,H,min)=>{const w=el.clientWidth,h=Math.min(H||1e4,el.clientHeight),b=el.getBoundingClientRect(),W=H?innerWidth:w,off=H?b.left:0;if(!w||!h||innerWidth<(min||0)){el.style.backgroundImage='';return}

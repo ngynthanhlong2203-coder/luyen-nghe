@@ -203,7 +203,7 @@ $('lang').onclick=e=>{const b=e.target.closest('button');if(b){C.lang=b.dataset.
 $('ft').onclick=e=>{const b=e.target.closest('button');if(b){F.t=b.dataset.t;draw()}};$('fs').onsubmit=e=>{e.preventDefault();F.q=$('fq').value.trim();draw()};$('fq').oninput=()=>{F.q=$('fq').value.trim();draw()};
 /* mã đã lưu thì kiểm tra lại mỗi lần vào, để band mới mở đúng ngày */
 if(KHOA.get())KHOA.vao(KHOA.get()).then(draw,draw);
-addEventListener('hashchange',()=>{F.q=$('fq').value='';draw();scrollTo(0,0)});addEventListener('pageshow',draw);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',shade);
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#ma='))location.reload()});addEventListener('hashchange',()=>{F.q=$('fq').value='';draw();scrollTo(0,0)});addEventListener('pageshow',draw);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',shade);
 const hr=document.querySelector('header'),bn=document.querySelector('.band'),wo=new ResizeObserver(()=>{wave(hr);wave(bn)});wo.observe(hr);wo.observe(bn);draw();
 }
 </script>

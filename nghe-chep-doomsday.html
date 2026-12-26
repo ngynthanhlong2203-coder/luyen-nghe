@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Listening Avengers: Doomsday</title>
-<meta name="claude:search" content="Bài Listening của IELTS Hồ Thành theo trailer Avengers: Doomsday, band B2, 11 câu. Video bên trái, ô chép chính tả ở giữa, bản chép chạy theo video bên phải. Có ba chế độ Easy, Normal, Hard, shadowing có thu âm, câu hỏi kiểu IELTS kèm giải thích và phần tổng kết. Đổi được tiếng Việt, tiếng Anh, nền sáng, nền tối. Tông đỏ, trắng, đen với họa tiết chấm lượn sóng. Dictation practice page.">
+<meta name="claude:search" content="Bài Listening của IELTS Hồ Thành theo trailer Avengers: Doomsday, band B2, 11 câu. Video bên trái, ô chép chính tả ở giữa, bản chép chạy theo video bên phải. Có ba chế độ Easy, Normal, Hard, shadowing có thu âm, câu hỏi kiểu IELTS kèm giải thích và phần tổng kết. Đổi được tiếng Việt, tiếng Anh, nền sáng, nền tối. Tông đỏ, trắng, đen với họa tiết sóng âm mảnh. Dictation practice page.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#131111);--side:light-dark(#f5f3f1,#1d1a1a);--ink:light-dark(#171313,#f3edec);--soft:light-dark(#5d5553,#bab0ae);--red:#a3161b;--head:light-dark(#fff,#0c0a0a);--line:light-dark(#d9d2cf,#3f3837);--card:light-dark(#fff,#282323);--or:light-dark(#a3161b,#ff8f88);--ok:light-dark(#176b3a,#7ddba0);--no:light-dark(#b00020,#ff8d99);--blk:light-dark(#171313,#f3edec);--blkt:light-dark(#fff,#171313);--yel:#ffe14d;--dot:light-dark(#e3b3b0,#6b1519)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131111);--side:light-dark(#f5f3f1,#1d1a1a);--ink:light-dark(#171313,#f3edec);--soft:light-dark(#5d5553,#bab0ae);--red:#a3161b;--head:light-dark(#fff,#0c0a0a);--line:light-dark(#d9d2cf,#3f3837);--card:light-dark(#fff,#282323);--or:light-dark(#a3161b,#ff8f88);--ok:light-dark(#176b3a,#7ddba0);--no:light-dark(#b00020,#ff8d99);--blk:light-dark(#171313,#f3edec);--blkt:light-dark(#fff,#171313);--yel:#ffe14d;--dot:light-dark(#a3161b,#ff6b63)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
@@ -12,7 +12,7 @@ button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}bu
 :focus-visible{outline:3px solid var(--or);outline-offset:2px}
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-header{background:linear-gradient(100deg,#b3191f,#8e1216 60%,#6e0c10);color:#fff;border-bottom:4px solid #171313;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:8px 16px}
+header{background-color:#9b1419;color:#fff;border-bottom:3px solid #171313;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:8px 16px}
 .logo{background:#fff;border-radius:6px;padding:4px 8px;height:48px;flex:none}.logo img{display:block;height:100%}
 .tt{flex:1 1 205px}.tt p{margin:0;font-size:13px;color:#ffe3e1}
 h1{font-size:18px;line-height:1.25;margin:0;font-weight:700;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
@@ -290,14 +290,15 @@ $('copy').onclick=async()=>{const s=stat(),w=weak(),d=new Date(),t=`${S.name||'(
 try{await navigator.clipboard.writeText(t);$('copymsg').textContent=T('Đã chép. Em dán vào Messenger gửi cho Mr.','Copied. Paste it into Messenger for Mr.')}catch(e){$('copymsg').innerText=t}};
 const drawV=()=>$('voc').innerHTML=LESSON.voc.map(v=>`<dt>${esc(v[0])}</dt><dd>${esc(T(v[1],v[3]))}<br><i>${esc(v[2])}</i></dd>`).join('');
 
-/* Họa tiết chấm halftone: vẽ theo đúng cỡ từng khung, chấm to dần xuống dưới theo sóng */
+/* Họa tiết sóng âm: một dải đường mảnh. Ba khung dưới dùng chung một dải tính theo bề ngang cửa sổ nên sóng chạy liền nhau */
 const probe=document.createElement('i');probe.style.cssText='position:absolute;visibility:hidden;color:var(--dot);background:light-dark(#fff,#000)';document.body.append(probe);
-const PAT=[['header',1,6,'#4a070a',.1],['#out',1,8,'#4a070a',0],['.nums',1,7,'#4a070a',.1],['.media',.34,8,0,0,1080],['.work',.4,9,0,0],['.trans',.5,8,0,0]];
-const dots=(el,part,g,col,base,min)=>{const w=el.clientWidth,h=Math.round(el.clientHeight*part);if(!w||!h||innerWidth<(min||0)){el.style.backgroundImage='';return}
-const d=Math.min(2,devicePixelRatio||1),c=document.createElement('canvas'),x=c.getContext('2d');c.width=w*d;c.height=h*d;x.scale(d,d);x.fillStyle=col||getComputedStyle(probe).color;x.beginPath();
-for(let j=0,y=g/2;y<h+g;y+=g*.86,j++)for(let i=(j%2)*g/2;i<w+g;i+=g){const v=y/h-.42+base+.2*Math.sin(i/w*13+1)+.13*Math.sin(i/w*29+y/h*2),q=Math.max(0,Math.min(1,v*1.15))*g*.52;if(q>.35){x.moveTo(i+q,y);x.arc(i,y,q,0,7)}}
-x.fill();const u=`url(${c.toDataURL()})`;el.style.backgroundImage=el.tagName==='HEADER'?u+',linear-gradient(100deg,#b3191f,#8e1216 60%,#6e0c10)':u;el.style.backgroundSize=`${w}px ${h}px`+(el.tagName==='HEADER'?',100% 100%':'')};
-let pt=0;const paint=()=>{clearTimeout(pt);pt=setTimeout(()=>{for(const[q,...a]of PAT)dots(document.querySelector(q),...a)},90)};
+const PAT=[['header'],['.nums'],['.media',210,1080],['.work',210],['.trans',210]];
+const wave=(el,H,min)=>{const w=el.clientWidth,h=Math.min(H||1e4,el.clientHeight),b=el.getBoundingClientRect(),W=H?innerWidth:w,off=H?b.left:0;if(!w||!h||innerWidth<(min||0)){el.style.backgroundImage='';return}
+const d=Math.min(2,devicePixelRatio||1),c=document.createElement('canvas'),x=c.getContext('2d'),n=H?20:18;c.width=w*d;c.height=h*d;x.scale(d,d);x.lineWidth=1;
+const g=x.createLinearGradient(-off,0,W-off,0),rgb=H?getComputedStyle(probe).color.match(/\d+/g).slice(0,3).join():'255,255,255',a=H?.34:.3;for(const[p,k]of H?[[0,.25],[.3,1],[.62,.45],[.86,1],[1,.3]]:[[0,0],[.34,.08],[.75,1],[1,.6]])g.addColorStop(p,`rgba(${rgb},${a*k})`);x.strokeStyle=g;
+for(let l=0;l<n;l++){const t=l/(n-1);x.beginPath();for(let i=0;i<=w+6;i+=6){const u=(i+off)/W,e=.35+.65*Math.sin(u*Math.PI*2.2+.6)**2,y=h*(.56+(t-.5)*.16+.36*e*Math.sin(u*7.2+t*2.1+.4)*(1-t*.45));i?x.lineTo(i,y):x.moveTo(i,y)}x.stroke()}
+el.style.backgroundImage=`url(${c.toDataURL()})`;el.style.backgroundSize=`${w}px ${h}px`};
+let pt=0;const paint=()=>{clearTimeout(pt);pt=setTimeout(()=>{for(const[q,...a]of PAT)wave(document.querySelector(q),...a)},90)};
 const pro=new ResizeObserver(paint);for(const[q]of PAT)pro.observe(document.querySelector(q));
 
 /* Ngôn ngữ và sáng tối */

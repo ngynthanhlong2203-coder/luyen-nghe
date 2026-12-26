@@ -154,7 +154,7 @@ const topbar=on=>{$('m1').innerHTML=ic('road')+T('Lộ trình của tôi','My ro
 I.lock='<rect x="5" y="10.500" width="14" height="9.500" rx="2"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3"/>';I.right='<path d="M9 5l7 7-7 7"/>';I.clock='<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>';
 const dict=DICT(T,ic,esc);$('dopen').onclick=()=>dict.open();
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},pc=b=>(read('nghe-'+b.key+'-v2')||{}).pc||{},diem=b=>read('ht-'+b.key+'-diem'),secs=b=>read('ht-'+b.key+'-sec')||{};
-const ten=b=>b.title.replace(/^(Reading|Listening) [\d.]+: /,''),RD=BAI.filter(b=>b.rd),last=b=>(read(b.key+'-log')||[]).at(-1),cd=b=>b.rd||b.sc,mo=b=>{const l=KHOA.lop();return!cd(b)||!l||l.mo.includes(b.level)},FU=BAI.filter(b=>b.full||b.sc),MD=['easy','normal','hard'],cap=m=>m[0].toUpperCase()+m.slice(1),img=b=>b.bia||`https://i.ytimg.com/vi/${b.video}/hqdefault.jpg`;
+const ten=b=>b.title.replace(/^(Reading|Listening) [\d.]+: /,''),RD=BAI.filter(b=>b.rd),last=b=>(read(b.key+'-log')||[]).at(-1),cd=b=>b.rd||b.sc,mo=b=>{const l=KHOA.lop();return!(cd(b)||b.full)||!l||l.mo.includes(b.level)},FU=BAI.filter(b=>b.full||b.sc),MD=['easy','normal','hard'],cap=m=>m[0].toUpperCase()+m.slice(1),img=b=>b.bia||`https://i.ytimg.com/vi/${b.video}/hqdefault.jpg`;
 const LE=BAI.filter(b=>!b.full&&!cd(b)),xong=b=>cd(b)?!!last(b):b.full?!!diem(b):MD.some(m=>pc(b)[m]===100);
 /* bảng quy đổi Listening, cùng bảng với trang làm bài */
 const BAND=[[10,'4.0'],[13,'4.5'],[16,'5.0'],[18,'5.5'],[23,'6.0'],[26,'6.5'],[30,'7.0'],[32,'7.5'],[35,'8.0'],[37,'8.5'],[39,'9.0']],bandOf=d=>(BAND.filter(x=>d>=x[0]).pop()||[0,'<4.0'])[1];

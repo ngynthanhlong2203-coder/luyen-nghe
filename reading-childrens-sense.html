@@ -252,7 +252,7 @@ const lang=()=>{document.documentElement.lang=C.lang;topbar(2);for(const b of $(
 $('lang').onclick=e=>{const b=e.target.closest('button');if(b){C.lang=b.dataset.l;save();lang();HT.onlang&&HT.onlang()}};
 $('theme').onclick=()=>{C.theme=dark()?'light':'dark';save();HT.ontheme(C.theme);paint()};
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);
-return{T,lang,paint,theme:t=>{if(t){C.theme=t;save()}return C.theme}}})();
+return{T,lang,paint,tra:w=>dict.open(w),theme:t=>{if(t){C.theme=t;save()}return C.theme}}})();
 </script>
 <script type="text/plain" id="app">{
 /*DATA*/
@@ -365,7 +365,7 @@ function drawPaper(){const a=S.t.ans,fl=S.t.flag;
 let LIM=20;const setLim=v=>{LIM=v;$('lim').value=v||'';$('lim').placeholder=v?'':'∞';qa('#qk button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.lim==v))},readLim=()=>{const v=parseInt($('lim').value,10);setLim(v?Math.min(180,Math.max(1,v)):$('lim').value===''&&LIM==0?0:LIM||20)};
 function begin(){if(CFG.hw&&!$('who').value.trim()){$('who').classList.add('need');$('who').placeholder='Em ghi tên trước nhé';$('who').focus();return}readLim();const m=LIM;S.t={ans:{},flag:{},hl:[],who:$('who').value.trim(),lim:m*60,t0:Date.now(),end:0};mem.set(KT,S.t);set('test');$('ask').scrollTop=0;$('read').scrollTop=0}
 function put(n,v){if(v==null)delete S.t.ans[n];else S.t.ans[n]=v;mem.set(KT,S.t);drawNav()}
-function finish(){if(!S.t||S.t.end)return;CFG.G.filter(g=>g[0]=='tw').forEach(([,x,y])=>{const A=S.t.ans,L=[A[x],A[y]].filter(v=>v!=null),w=L.filter(v=>v!==Q[x].a&&v!==Q[y].a);[x,y].forEach(n=>{const v=L.includes(Q[n].a)?Q[n].a:w.shift();if(v==null)delete A[n];else A[n]=v})});S.open=true;mem.set(KO,1);const used=(Date.now()-S.t.t0)/1000;S.t.end=S.t.t0+(S.t.lim?Math.min(used,S.t.lim):used)*1000;S.key=false;S.r={};S.only=false;mem.set(KT,null);const l=mem.get(KL)||[];l.push([N0-wrong().length,Math.round((S.t.end-S.t.t0)/1000)]);mem.set(KL,l.slice(-8));S.t.no=S.no=(S.no||mem.get(KL+'n')||0)+1;mem.set(KL+'n',S.no);if($('dlg').open)$('dlg').close();set('done')}
+function finish(){if(!S.t||S.t.end)return;CFG.G.filter(g=>g[0]=='tw').forEach(([,x,y])=>{const A=S.t.ans,L=[A[x],A[y]].filter(v=>v!=null),w=L.filter(v=>v!==Q[x].a&&v!==Q[y].a);[x,y].forEach(n=>{const v=L.includes(Q[n].a)?Q[n].a:w.shift();if(v==null)delete A[n];else A[n]=v})});S.open=true;mem.set(KO,1);const used=(Date.now()-S.t.t0)/1000;S.t.end=S.t.t0+(S.t.lim?Math.min(used,S.t.lim):used)*1000;S.key=false;S.r={};S.only=false;mem.set(KT,null);const l=mem.get(KL)||[];l.push([N0-wrong().length,Math.round((S.t.end-S.t.t0)/1000),Date.now()]);mem.set(KL,l.slice(-20));S.t.no=S.no=(S.no||mem.get(KL+'n')||0)+1;mem.set(KL+'n',S.no);if($('dlg').open)$('dlg').close();set('done')}
 function tick(){if(!S.t||S.t.end)return;const u=(Date.now()-S.t.t0)/1000,left=S.t.lim?S.t.lim-u:u,c=$('clock');if(S.t.lim&&left<=0){finish();return}
   c.textContent=S.clock?mmss(left):'Hiện giờ';c.className=S.t.lim&&left<Math.min(60,S.t.lim*.2)?'last':S.t.lim&&left<Math.min(300,S.t.lim*.25)?'warn':''}
 setInterval(tick,500);
@@ -469,6 +469,7 @@ const start=d=>{if(d&&d.mode){S={...S,...d};size(0)}else{const t=mem.get(KT);if(
 window.claude?.hot?.snapshot(()=>S);window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
 </script>
+<script src="khoa.js"></script>
 <script>
 const paintW=(()=>{const probe=document.createElement('i');probe.style.cssText='position:absolute;visibility:hidden;color:var(--dot);background:light-dark(#fff,#000)';document.body.append(probe);
 const wave=(el,H,min)=>{const w=el.clientWidth,h=Math.min(H||1e4,el.clientHeight),b=el.getBoundingClientRect(),W=H?innerWidth:w,off=H?b.left:0;if(!w||!h||innerWidth<(min||0)){el.style.backgroundImage='';return}
@@ -479,14 +480,9 @@ el.style.backgroundImage=`url(${c.toDataURL()})`;el.style.backgroundSize=`${w}px
 
 let t=0;const f=()=>{clearTimeout(t);t=setTimeout(()=>{for(const[q,H]of[['header',0],['#wv',0],['#ask',210],['#done',260],['#board',260]]){const e=document.querySelector(q);if(e)wave(e,H)}},90)};const o=new ResizeObserver(f);for(const q of['header','#wv','#ask','#done','#board'])o.observe(document.querySelector(q));return f})();
 HT.ontheme=t=>{document.documentElement.dataset.theme=t;paintW()};if(HT.theme())document.documentElement.dataset.theme=HT.theme();HT.lang();
-/* Nội dung bài nằm trong tệp đã mã hóa. Đúng mã lớp mới mở được, mã lưu trên máy học sinh. Link có #ma=... thì tự điền */
-{const $=i=>document.getElementById(i),K='ht-ma-lop',nz=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
-const h=/^#ma=([\w-]+)$/.exec(location.hash);if(h){try{localStorage.setItem(K,nz(h[1]))}catch(e){}history.replaceState(null,'',location.pathname+location.search)}
-let bin=null;const open_=async c=>{bin=bin||fetch('bai/reading-childrens-sense.bin').then(r=>{if(!r.ok)throw Error('net');return r.arrayBuffer()});let b;try{b=await bin}catch(e){bin=null;throw Error('net')}
-const S=crypto.subtle,k=await S.importKey('raw',new TextEncoder().encode(c),'PBKDF2',false,['deriveKey']),a=await S.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:310000,salt:Uint8Array.from('1a219b44cc68f061fe31f818a81410c2'.match(/../g),x=>parseInt(x,16))},k,{name:'AES-GCM',length:256},false,['decrypt']);
-const t=new TextDecoder().decode(await S.decrypt({name:'AES-GCM',iv:b.slice(0,12)},a,b.slice(12)));try{localStorage.setItem(K,c)}catch(e){}
-$('lk').hidden=true;$('go1').hidden=$('acts').hidden=false;const s=document.createElement('script');s.textContent=$('app').textContent.replace('/*DATA*/',()=>t);document.body.append(s)};
-const ask=m=>{$('lk').hidden=false;$('lkm').textContent=m||''};let c='';try{c=localStorage.getItem(K)||''}catch(e){}
-const bad=e=>ask(e.message==='net'?HT.T('Chưa tải được bài. Em kiểm tra mạng rồi bấm lại.','The lesson could not load. Check your connection and try again.'):HT.T('Mã chưa đúng. Em xem lại tin nhắn của Mr nhé.','Wrong code. Check the message from Mr.'));
-$('lf').onsubmit=e=>{e.preventDefault();const v=nz($('ma').value);if(v)open_(v).catch(bad)};c?open_(c).catch(bad):ask()}
+/* Nội dung bài nằm trong tệp đã mã hóa, đúng mã lớp và lớp đã tới band này mới mở được */
+{const $=i=>document.getElementById(i);const open_=async c=>{const t=await KHOA.bai(c,'6.0','bai/reading-childrens-sense.bin');$('lk').hidden=true;$('go1').hidden=$('acts').hidden=false;const s=document.createElement('script');s.textContent=$('app').textContent.replace('/*DATA*/',()=>t);document.body.append(s)};
+const ask=m=>{$('lk').hidden=false;$('lkm').textContent=m||''},c=KHOA.get();
+const bad=e=>ask(e.message==='net'?HT.T('Chưa tải được bài. Em kiểm tra mạng rồi bấm lại.','The lesson could not load. Check your connection and try again.'):e.message==='band'?HT.T(`Lớp ${e.lop} chưa tới band 6.0 nên bài này chưa mở.`,`Class ${e.lop} has not reached band 6.0 yet, so this lesson is closed.`):HT.T('Mã chưa đúng. Em xem lại tin nhắn của Mr nhé.','Wrong code. Check the message from Mr.'));
+$('lf').onsubmit=e=>{e.preventDefault();const v=$('ma').value.trim();if(v)open_(v).catch(bad)};c?open_(c).catch(bad):ask()}
 </script></body></html>

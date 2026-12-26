@@ -647,7 +647,7 @@ function phase(p,ph){cd=null;run={p,ph};const P=PARTS[p],N=S.only!=null&&PARTS[p
   else if(ph=='read'){setPart(p);au.pause();seg=null;frame(p);reStrip();startCd('exam',p,()=>phase(p,'body'))}
   else if(ph=='check')play(P.e,N.i,()=>phase(p+1,'intro'),'x');
   else if(ph=='body'){if(!tape)setPart(p);play(P.g,P.e,next,'x')}reStrip()}
-function finish(){stopA();cd=null;run=null;S.end=Date.now();S.shown={};G.forEach(g=>{if(okG(g))S.shown[g]=true});S.n=todo()[0]||PARTS[P0()].q[0];const w=wrong(),b=mem.get(KEY+'-sec')||{};SECS.forEach((x,i)=>{if(inO(x.q[0]))b[i]={d:10-w.filter(n=>secOf(n)==i).length,n:10}});mem.set(KEY+'-sec',b);if(S.only==null)mem.set(KEY+'-diem',{d:40-w.length,n:40});S.t1=0;save();set('done')}
+function finish(){stopA();cd=null;run=null;S.end=Date.now();S.shown={};G.forEach(g=>{if(okG(g))S.shown[g]=true});S.n=todo()[0]||PARTS[P0()].q[0];const w=wrong(),b=mem.get(KEY+'-sec')||{};SECS.forEach((x,i)=>{if(inO(x.q[0]))b[i]={d:10-w.filter(n=>secOf(n)==i).length,n:10}});mem.set(KEY+'-sec',b);if(S.only==null)mem.set(KEY+'-diem',{d:40-w.length,n:40,t:Date.now()});S.t1=0;save();set('done')}
 let ck=0;function clock(){clearTimeout(ck);const c=$('clock'),on=S.t1&&!S.end&&S.mode!='start';c.hidden=!on;if(!on)return;const l=Math.ceil((S.t1-Date.now())/1000);if(l<=0){S.late=1;if($('dlg').open)$('dlg').close();finish();return}c.textContent=mmss(l);c.className=l<=60?'last':l<=300?'warn':'';ck=setTimeout(clock,500)}
 const wrong=()=>ALL.filter(n=>inO(n)&&!isOk(n,S.ans[n])),todo=()=>G.filter(g=>inO(g)&&(!okG(g)||S.flag[g]));
 const band=n=>[[39,'9.0'],[37,'8.5'],[35,'8.0'],[32,'7.5'],[30,'7.0'],[26,'6.5'],[23,'6.0'],[18,'5.5'],[16,'5.0'],[13,'4.5'],[10,'4.0']].find(x=>n>=x[0])?.[1]||'dưới 4.0';

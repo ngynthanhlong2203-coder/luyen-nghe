@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Xem vui</title>
+<style>:root{color-scheme:light dark}*{box-sizing:border-box}body{margin:0;background:light-dark(#fff,#111);color:light-dark(#1a1a1a,#eee);font:17px/1.55 system-ui,sans-serif}main{max-width:960px;margin:0 auto;padding:20px 16px 48px}a{color:light-dark(#b3141b,#ff8a8f)}h1{font-size:28px;line-height:1.2;margin:14px 0}iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}#lo{display:inline-grid;place-items:center;min-height:44px;font-weight:600}</style></head><body><main>
+<a id="ve" href="index.html#bai-le">Về danh sách bài</a><h1 id="t"></h1><div id="v"></div><p id="n"></p><p id="s"></p></main>
+<script>
+const V={macdonald:['SvOx7tA_Cv8',"How to make a McDonald's cheeseburger",'HowToBasic','food-drink','Clip này không có câu thoại nào để chép đâu. Xem cho vui rồi qua bài khác nhé.'],chinggis:['p_5yt5IX38I','Chinggis khaanii Magtaal','Batzorig Vaanchig','us-uk-songs','Em vừa mở trúng bài bí mật của Mr. Bài hát này là tiếng Mông Cổ, không phải tiếng Anh, nên không có gì để chép. Nghe hết bài rồi qua bài khác nhé.']};
+const x=V[new URLSearchParams(location.search).get('v')]||V.macdonald,g=i=>document.getElementById(i);
+document.title=x[1];g('t').textContent=x[1];g('n').textContent=x[4];g('ve').href='index.html#'+x[3];
+const f=document.createElement('iframe');f.src='https://www.youtube.com/embed/'+x[0]+'?rel=0';f.allow='autoplay; encrypted-media; fullscreen';f.allowFullscreen=true;f.title=x[1];g('v').append(f);
+g('s').innerHTML='Nguồn: <a target="_blank" rel="noopener"></a>';const a=g('s').querySelector('a');a.href='https://www.youtube.com/watch?v='+x[0];a.textContent='kênh '+x[2]+', YouTube';
+</script></body></html>

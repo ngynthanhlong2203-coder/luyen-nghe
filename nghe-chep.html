@@ -232,7 +232,7 @@ return{book(){onOpen();tab=2;if(!box.open)box.showModal();draw()},n:()=>book.len
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const hash=s=>{let h=2166136261;for(const c of LESSON.id+s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
 const kieu=t=>[t,t.replace(/iz(?=[eia])/,"is"),t.replace(/is(?=e|i|ation)/,"iz"),t.replace(/or(s?)$/,"our$1"),t.replace(/our(s?)$/,"or$1"),t.replace(/er(s?)$/,"re$1"),t.replace(/re(s?)$/,"er$1")];
-const clean=t=>t.toLowerCase().replace(/[’‘`´]/g,"'").replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim();
+const clean=t=>t.toLowerCase().replace(/(\d),(?=\d)/g,'$1').replace(/[’‘`´]/g,"'").replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim();
 const norm=(t,all)=>{t=' '+clean(t)+' ';const co=s=>s.split(' ').every(x=>all.includes(hash(x)));for(const[a,b]of LESSON.same){if(co(b)&&!co(a))t=t.split(' '+a+' ').join(' '+b+' ');else if(co(a)&&!co(b))t=t.split(' '+b+' ').join(' '+a+' ')}return t.trim().split(' ').filter(Boolean)};
 const lcs=(a,b)=>{const m=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)m[i][j]=a[i]===b[j]?m[i+1][j+1]+1:Math.max(m[i+1][j],m[i][j+1]);const r=[];let i=0,j=0;while(i<a.length&&j<b.length){if(a[i]===b[j])r.push([i++,j++]);else if(m[i+1][j]>=m[i][j+1])i++;else j++}return r};
 

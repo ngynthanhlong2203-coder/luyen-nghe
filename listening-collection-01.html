@@ -351,7 +351,7 @@ const G=Object.keys(Q).map(Number),ALL=Array.from({length:SECS.at(-1).q[1]-SECS[
 G.forEach(g=>{const q=Q[g];q.k=q.set?'two':q.k||(q.op?'mc':'gap');if(q.k=='mat')q.op=BANKS[q.b][0];q.fo=q.k=='mat'?BANKS[q.b][1]:OPT[g]});
 const secOf=n=>SECS.findIndex(s=>n<=s.q[1]),part=n=>PARTS.findIndex(p=>n<=p.q[1]),inP=p=>G.filter(g=>g>=PARTS[p].q[0]&&g<=PARTS[p].q[1]),inS=s=>G.filter(g=>g>=SECS[s].q[0]&&g<=SECS[s].q[1]);
 const norm=v=>String(v??'').replace(/[‘’'"“”.,]/g,'').trim().toLowerCase().replace(/\s+/g,' ');
-const isOk=(n,v)=>{const q=Q[gid(n)];if(v==null||v==='')return false;if(q.k=='gap'&&q.doi&&n>q.doi&&norm(S.ans[q.doi])==norm(v))return false;return q.k=='gap'?q.ok.includes(norm(v)):q.set?q.set.includes(v):v===q.a};
+const isOk=(n,v)=>{const q=Q[gid(n)];if(v==null||v==='')return false;if(q.nh){const f=x=>q.nh.s.findIndex(s=>s.includes(norm(x??''))),c=f(v);return c>=0&&!q.nh.g.some(m=>m<n&&f(S.ans[m])==c)}if(q.k=='gap'&&q.doi&&n>q.doi&&norm(S.ans[q.doi])==norm(v))return false;return q.k=='gap'?q.ok.includes(norm(v)):q.set?q.set.includes(v):v===q.a||!!q.al?.includes(v)};
 const okG=g=>mem_(g).every(n=>isOk(n,S.ans[n]));
 const inO=n=>S.only==null||secOf(n)==S.only,tot=()=>ALL.length,P0=()=>S.only==null?0:PARTS.findIndex(p=>p.s==S.only);
 const letA=g=>Q[g].set?Q[g].set.map(i=>LT[i]).join(', '):Q[g].k=='gap'?Q[g].a:LT[Q[g].a],given=(n,v)=>v==null||v===''?'bỏ trống':Q[gid(n)].k=='gap'?v:LT[v],givG=g=>mem_(g).map(n=>given(n,S.ans[n])).join(', ');

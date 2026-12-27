@@ -374,13 +374,13 @@ const lines=()=>SL.length?SL.filter(l=>l.s==secOf(S.n)):KL.filter(l=>secOf(l.g)=
 class Vid extends EventTarget{p=null;st=-1;last=0;at=0;hold=0;ext=false;r=1;v=1;
   get readyState(){return this.p?4:0}
   get currentTime(){if(!this.p)return this.last;const n=performance.now(),c=(this.p.getCurrentTime?.()||0)+1e4*(this.k||0);if(n<this.hold&&Math.abs(c-this.last)>1.5)return this.last;if(Math.abs(c-this.raw)>.01||this.raw==null){this.raw=c;this.last=c;this.at=n}return this.st==1?this.last+Math.min(.7,(n-this.at)/1000*this.r):this.last}
-  set currentTime(t){this.last=t;this.raw=null;this.at=performance.now();this.hold=this.at+1500;if(this.p){const k=CFG.vids?Math.floor(t/1e4):0;if(k!=(this.k||0)){this.k=k;this.hold=this.at+4000;this.p.cueVideoById({videoId:CFG.vids[k],startSeconds:t%1e4})}else this.p.seekTo(t%1e4,true)}link(t)}
+  set currentTime(t){this.last=t;this.raw=null;this.at=performance.now();this.hold=this.at+1500;if(this.p){const k=CFG.vids?Math.floor(t/1e4):0;if(k!=(this.k||0)){this.k=k;this.hold=1e15;this.p.cueVideoById({videoId:CFG.vids[k],startSeconds:t%1e4})}else this.p.seekTo(t%1e4,true)}link(t)}
   get paused(){return hp!=null||!(this.st==1||this.st==3)}
   play(){hp=null;if(!this.p)return;want=true;this.p.unMute();this.p.setPlaybackRate(this.r);this.p.playVideo()}
   pause(){hp=null;want=false;if(this.p)this.p.pauseVideo()}
   set playbackRate(x){this.r=x;this.p?.setPlaybackRate(x)}
   set volume(x){this.v=x;this.p?.setVolume(x*100)}
-  state(s){const w=this.paused;this.st=s;if(s==1)this.at=performance.now();if(this.paused!=w)this.dispatchEvent(new Event(this.paused?'pause':'play'))}}
+  state(s){const w=this.paused;this.st=s;if(s==1){this.at=performance.now();if(this.hold>1e14)this.hold=this.at+1500}if(s==5&&(want||hp!=null))this.p.playVideo();if(this.paused!=w)this.dispatchEvent(new Event(this.paused?'pause':'play'))}}
 let want=false,hp=null;const au=new Vid,aw=$('aw');let seg=null,rafA=0;
 const url=t=>`https://youtu.be/${CFG.vids?CFG.vids[Math.floor(t/1e4)]:CFG.video}?t=${Math.max(0,Math.floor(t%1e4))}`;
 function link(t){const a=$('out')?.querySelector('a');if(a){a.href=url(t);a.textContent='Mở YouTube tại '+mmss(t)}}

@@ -677,6 +677,6 @@ window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?
 HT.ontheme=t=>{document.documentElement.dataset.theme=t};if(HT.theme())document.documentElement.dataset.theme=HT.theme();HT.lang();
 {const $=i=>document.getElementById(i);const open_=async c=>{const t=await KHOA.bai(c,'4.5','bai/nghe-section-public-library-plan.bin');$('lk').hidden=true;$('go1').hidden=$('act1').hidden=false;const s=document.createElement('script');s.textContent=$('app').textContent.replace('/*DATA*/',()=>t);document.body.append(s)};
 const ask=m=>{$('lk').hidden=false;$('lkm').textContent=m||''},c=KHOA.get();
-const bad=e=>ask(e.message==='net'?HT.T('Chưa tải được bài. Em kiểm tra mạng rồi bấm lại.','The lesson could not load. Check your connection and try again.'):e.message==='band'?HT.T(`Lớp ${e.lop} chưa tới band 4.5 nên bài này chưa mở.`,`Class ${e.lop} has not reached band 4.5 yet, so this lesson is closed.`):HT.T('Mã chưa đúng. Em xem lại tin nhắn của Mr nhé.','Wrong code. Check the message from Mr.'));
+const bad=e=>e.message==='band'?KHOA.chan($('lk'),e):ask(e.message==='net'?HT.T('Chưa tải được bài. Em kiểm tra mạng rồi bấm lại.','The lesson could not load. Check your connection and try again.'):HT.T('Mã chưa đúng. Em xem lại tin nhắn của Mr nhé.','Wrong code. Check the message from Mr.'));
 $('lf').onsubmit=e=>{e.preventDefault();const v=$('ma').value.trim();if(v)open_(v).catch(bad)};c?open_(c).catch(bad):ask()}
 </script></body></html>

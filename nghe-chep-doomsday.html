@@ -250,7 +250,9 @@ const at=t=>{let k=0;for(let j=0;j<N;j++)if(t>=L[j].a-.15)k=j;return k};
 const begin=(k,cc)=>{clearTimeout(after);P.setPlaybackRate(S.rate);caps(cc);wait={t:L[k].a,by:Date.now()+6000};P.seekTo(L[k].a,true);P.playVideo()};
 const playOne=(k,cc,then)=>{if(!ready)return;seg={k,cc,then};begin(k,cc)};
 const run=()=>{if(!ready)return;if(P.getPlayerState()===1){seg=null;wait=null;P.pauseVideo();return}seg=null;const t=P.getCurrentTime();if(t>L[S.i].a+.3&&t<L[S.i].b-.3){caps(false);P.setPlaybackRate(S.rate);P.playVideo()}else begin(S.i,false)};
+/* Trạng thái -1 mà giờ vẫn chạy là YouTube đang phát quảng cáo: đợi hết rồi mới tính vào câu đang nghe */
 const tick=()=>{if(!ready)return;const t=P.getCurrentTime()||0,on=P.getPlayerState()===1;
+if(P.getPlayerState()===-1){if(wait)wait.by=Date.now()+6000;if(t>0)$('clock').textContent=T('Quảng cáo YouTube','YouTube ad');return}
 $('clock').textContent=mmss(t)+' / '+mmss(LESSON.len);btn(on);
 if(wait){if(on&&Math.abs(t-wait.t)<1.2)wait=null;else if(Date.now()<wait.by)return;else wait=null}
 if(seg&&(t<L[seg.k].a-2||t>L[seg.k].b+2))seg=null;

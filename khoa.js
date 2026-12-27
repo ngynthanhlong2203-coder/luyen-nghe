@@ -20,3 +20,6 @@ const bai=async(code,band,url)=>{const o=await vao(code),k=o.mo[band];if(!k){con
 /* tệp băng: chìa đã mở một lần thì giữ trong trang, khỏi tính lại */
 let KM=null;const tep=async(code,band,url)=>{const o=await(KM??=vao(code).catch(e=>{KM=null;throw e})),k=o.mo[band];if(!k)throw Error('band');const r=await fetch(url);if(!r.ok)throw Error('net');return giai(un(k),await r.arrayBuffer())};
 return{tep,get,lop,vao,bai,thoat,chan}})();
+
+/* nút quay về dùng chung */
+document.head.append(Object.assign(document.createElement('script'),{src:'ve.js'}));

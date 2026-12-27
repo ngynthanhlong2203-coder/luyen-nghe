@@ -17,4 +17,6 @@ el.querySelector('button').onclick=()=>{thoat();location.reload()};el.hidden=fal
 const thoat=()=>{try{localStorage.removeItem(K);localStorage.removeItem(L)}catch(e){}};
 /* mở một bài: trả về phần dữ liệu đã giải mã. Lỗi: ma (mã sai), band (lớp chưa tới band này), net (mạng) */
 const bai=async(code,band,url)=>{const o=await vao(code),k=o.mo[band];if(!k){const e=Error('band');e.lop=o.lop;e.dang=o.dang;throw e}let b;try{const r=await fetch(url);if(!r.ok)throw 0;b=await r.arrayBuffer()}catch(e){throw Error('net')}return new TextDecoder().decode(await giai(un(k),b))};
-return{get,lop,vao,bai,thoat,chan}})();
+/* tệp băng: chìa đã mở một lần thì giữ trong trang, khỏi tính lại */
+let KM=null;const tep=async(code,band,url)=>{const o=await(KM??=vao(code).catch(e=>{KM=null;throw e})),k=o.mo[band];if(!k)throw Error('band');const r=await fetch(url);if(!r.ok)throw Error('net');return giai(un(k),await r.arrayBuffer())};
+return{tep,get,lop,vao,bai,thoat,chan}})();

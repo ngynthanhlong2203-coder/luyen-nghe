@@ -1,0 +1,56 @@
+/* Tài khoản học sinh: đăng nhập Google, gửi kết quả làm bài về Firebase để giáo viên theo dõi.
+   Bài vẫn chạy bình thường khi không đăng nhập hoặc Firebase lỗi. Kết quả đọc từ các khóa "<bài>-log" trên máy,
+   mỗi dòng: [điểm, giây, lúc, _, _, câu sai]. Chỉ gửi những lượt làm sau lúc đăng nhập. */
+window.HTTK||(window.HTTK=(()=>{
+if(window!==top)return{};
+const MO=false; /* false: chỉ máy nào mở ?taikhoan mới thấy nút đăng nhập */
+const V='https://www.gstatic.com/firebasejs/13.5.1/firebase-',CFG={apiKey:'AIzaSyDcIk1mkasaacos0rk6sLcwU2L48A8ypGk',authDomain:'hothanh-luyende.firebaseapp.com',projectId:'hothanh-luyende',appId:'1:378587076228:web:80a020dcf0564268d094d1'};
+const doc_=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},ghi=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+if(/[?&]taikhoan\b/.test(location.search))ghi('ht-tk-thu',1);
+let F;const fb=()=>F||(F=Promise.all(['app','auth','firestore-lite'].map(m=>import(V+m+'.js'))).then(([a,u,d])=>{const app=a.initializeApp(CFG),auth=u.getAuth(app);return{u,d,auth,db:d.getFirestore(app)}}).catch(e=>{F=null;throw e}));
+const nguoi=async()=>{const f=await fb();await f.auth.authStateReady();return f};
+
+/* ---------- gửi kết quả ---------- */
+const bo=new Set();let dang=false;
+const cho=()=>{const t=doc_('ht-tk');if(!t||!t.lop)return[];const da=new Set(doc_('ht-tk-da')||[]),ra=[],ten=[];
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.endsWith('-log'))ten.push(k.slice(0,-4))}}catch(e){}
+  for(const bai of ten){const L=doc_(bai+'-log');if(!Array.isArray(L))continue;const me=/^(.+?)p[1-3]$/.exec(bai),cha=me&&doc_(me[1]+'-log');
+    for(const x of L){if(!Array.isArray(x)||!(x[2]>=t.tu))continue;
+      /* passage làm trong đề đủ đã được tính ở lượt của cả đề */
+      if(Array.isArray(cha)&&cha.some(c=>Math.abs(c[2]-x[2])<20000))continue;
+      const id=t.uid+'_'+bai+'_'+x[2];if(da.has(id)||bo.has(id))continue;
+      ra.push([id,{uid:t.uid,lop:t.lop,bai,diem:x[0]|0,giay:x[1]==null?null:x[1]|0,luc:x[2],sai:Array.isArray(x[5])?x[5].map(Number).filter(Number.isInteger).slice(0,40):[]}])}}
+  return ra};
+async function gui(){if(dang)return;const ds=cho();if(!ds.length)return;dang=true;
+  try{const{d,auth,db}=await nguoi();if(!auth.currentUser||auth.currentUser.uid!==doc_('ht-tk').uid)return;
+    for(const[id,v]of ds){try{await d.setDoc(d.doc(db,'luot',id),v);ghi('ht-tk-da',[...(doc_('ht-tk-da')||[]),id].slice(-600))}catch(e){if(e.code==='permission-denied'||e.code==='invalid-argument')bo.add(id);else break}}
+  }catch(e){}finally{dang=false}}
+setTimeout(gui,1500);setInterval(gui,6000);document.addEventListener('visibilitychange',gui);
+
+/* ---------- nút và hộp đăng nhập, chỉ có ở trang chính ---------- */
+const trang=()=>{const o=document.querySelector('header .tkt');if(!o||!/\/(index\.html)?$/.test(location.pathname)||!(MO||doc_('ht-tk-thu')||doc_('ht-tk')))return;
+  const en=()=>(doc_('ht-caidat')||{}).lang==='en',T=(v,e)=>en()?e:v,es=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+  document.head.insertAdjacentHTML('beforeend','<style>#tkb{min-height:40px;max-width:190px;padding:0 12px;border:2px solid currentColor;border-radius:10px;background:none;color:inherit;font:600 14px/1.2 inherit;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}#tkd{width:min(420px,calc(100vw - 32px));padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink)}#tkd::backdrop{background:rgba(0,0,0,.55)}#tkd h2{margin:0 0 10px;font-size:21px}#tkd p{margin:0 0 14px;line-height:1.55}#tkd label{display:grid;gap:4px;margin:0 0 12px;font-weight:600}#tkd input{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}#tkd .h{display:flex;flex-wrap:wrap;gap:10px}#tkd .h>*{min-height:44px;padding:0 18px;border:2px solid #a3161b;border-radius:10px;background:#a3161b;color:#fff;font:600 15px/40px inherit;font-family:inherit;text-decoration:none;cursor:pointer}#tkd .h>.p{background:none;color:var(--ink)}#tkd .l{color:var(--no);font-weight:600}</style>');
+  const b=document.createElement('button'),D=document.createElement('dialog');b.id='tkb';b.type='button';D.id='tkd';o.prepend(b);document.body.append(D);
+  const nhan=()=>{const t=doc_('ht-tk');b.textContent=t?t.ten:T('Đăng nhập','Sign in')};nhan();fb().catch(()=>{});
+  const ve=(h,n)=>{D.innerHTML=h+`<div class="h">${n}<button type="button" class="p" data-x>${T('Đóng','Close')}</button></div>`;D.querySelector('[data-x]').onclick=()=>D.close();D.open||D.showModal()};
+  const loi=m=>{let p=D.querySelector('.l');if(!p){p=document.createElement('p');p.className='l';p.setAttribute('role','alert');D.querySelector('.h').before(p)}p.textContent=m};
+  const app=/FBAN|FBAV|Messenger|Zalo|Instagram/i.test(navigator.userAgent);
+  async function laGV(){try{const{d,db}=await nguoi();await d.getDocs(d.query(d.collection(db,'hocsinh'),d.where('lop','==','IE2601'),d.limit(1)));return true}catch(e){return false}}
+  async function xong(){const t=doc_('ht-tk'),gv=await laGV();ve(`<h2>${es(t?t.ten:T('Giáo viên','Teacher'))}</h2><p>${t?T(`Lớp ${es(t.lop)}. Kết quả làm bài từ giờ được gửi cho giáo viên.`,`Class ${es(t.lop)}. New results are sent to your teacher.`):T('Đã đăng nhập.','Signed in.')}</p>`,(gv?`<a href="gv.html">${T('Trang giáo viên','Teacher page')}</a>`:'')+`<button type="button" data-ra>${T('Đăng xuất','Sign out')}</button>`);
+    if(gv&&!t)b.textContent=T('Giáo viên','Teacher');
+    D.querySelector('[data-ra]').onclick=async()=>{try{const{u,auth}=await nguoi();await u.signOut(auth)}catch(e){}ghi('ht-tk',null);ghi('ht-tk-da',null);nhan();D.close()}}
+  async function hoSo(){const{d,db,auth}=await nguoi(),U=auth.currentUser;const s=await d.getDoc(d.doc(db,'hocsinh',U.uid));
+    if(s.exists()){const v=s.data();ghi('ht-tk',{uid:U.uid,ten:v.ten,lop:v.lop,tu:Date.now()});nhan();return xong()}
+    if(await laGV())return xong();
+    ve(`<h2>${T('Lần đầu đăng nhập','First sign-in')}</h2><p>${es(U.email)}</p><form id="tkf"><label>${T('Mã lớp','Class code')}<input name="ma" required autocomplete="off" value="${es(localStorage.getItem('ht-ma-lop')||'')}"></label><label>${T('Họ và tên','Full name')}<input name="ten" required maxlength="60" value="${es(U.displayName||'')}"></label></form>`,`<button type="submit" form="tkf">${T('Vào lớp','Join class')}</button>`);
+    D.querySelector('#tkf').onsubmit=async e=>{e.preventDefault();const f=e.target,ten=f.ten.value.trim(),ma=f.ma.value.toLowerCase().replace(/[^a-z0-9]/g,'');if(!ten||!ma)return;
+      try{const{lop}=await KHOA.vao(ma);await d.setDoc(d.doc(db,'hocsinh',U.uid),{ten,lop,ma,email:U.email,tao:Date.now()});ghi('ht-tk',{uid:U.uid,ten,lop,tu:Date.now()});nhan();xong()}
+      catch(x){loi(x.message==='ma'||x.code==='permission-denied'?T('Mã lớp chưa đúng.','That class code is not right.'):T('Chưa lưu được, em thử lại sau nhé.','Could not save. Please try again.'))}}}
+  async function mo(){let f;try{f=await nguoi()}catch(e){return ve(`<h2>${T('Chưa kết nối được','Cannot connect')}</h2><p>${T('Em vẫn làm bài bình thường, lúc khác đăng nhập lại nhé.','You can still do lessons. Try signing in later.')}</p>`,'')}
+    if(f.auth.currentUser)return doc_('ht-tk')?xong():hoSo();
+    ve(`<h2>${T('Đăng nhập','Sign in')}</h2><p>${T('Trang lưu tên, email, lớp và kết quả làm bài để giáo viên theo dõi.','The site stores your name, email, class and results so your teacher can follow your progress.')}</p>`+(app?`<p class="l">${T('Trình duyệt trong Messenger hay Zalo không đăng nhập Google được. Em mở trang bằng Chrome hoặc Safari nhé.','Google sign-in does not work inside Messenger or Zalo. Open this page in Chrome or Safari.')}</p>`:''),`<button type="button" data-g>${T('Đăng nhập bằng Google','Sign in with Google')}</button>`);
+    D.querySelector('[data-g]').onclick=()=>{const p=new f.u.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});f.u.signInWithPopup(f.auth,p).then(hoSo).catch(e=>loi(T('Chưa đăng nhập được','Sign-in failed')+' ('+(e.code||'?')+')'))}}
+  b.onclick=mo;document.getElementById('lang')?.addEventListener('click',()=>setTimeout(nhan))};
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',trang):trang();
+return{fb,nguoi}})());

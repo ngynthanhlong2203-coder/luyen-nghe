@@ -3,7 +3,7 @@
 <title>Listening - Hồ Thành Collection 4</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap">
-<link rel="stylesheet" href="chung.css?v=c92c34"><script src="chung.js?v=74ab63" defer></script><style>
+<link rel="stylesheet" href="chung.css?v=c92c34"><script src="chung.js?v=74ab63" defer></script><script src="tk.js?v=03c4d7" defer></script><style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#131111);--side:light-dark(#f5f3f1,#1d1a1a);--ink:light-dark(#171313,#f3edec);--soft:light-dark(#5d5553,#bab0ae);--red:#a3161b;--head:light-dark(#fff,#0c0a0a);--line:light-dark(#d9d2cf,#3f3837);--card:light-dark(#fff,#282323);--or:light-dark(#a3161b,#ff8f88);--ok:light-dark(#176b3a,#7ddba0);--no:light-dark(#b00020,#ff8d99);--blk:light-dark(#171313,#f3edec);--blkt:light-dark(#fff,#171313);--fs:clamp(16px,1.3vw,26px);--split:52%}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}[hidden]{display:none!important}
@@ -462,7 +462,7 @@ function phase(p,ph,at){cd=null;run={p,ph};if(ph=='body'&&!heard(PARTS[p].s))(S.
   else if(ph=='check'&&CFG.vids){au.pause();seg=null;cd={t1:Date.now()+30000,fn:()=>phase(p+1,'intro')};setTimeout(tickC)}
   else if(ph=='check')play(at||P.e,N.i,()=>phase(p+1,'intro'),'x');
   else if(ph=='body'){if(!tape)setPart(p);play(at||P.g,P.e,next,'x')}reStrip()}
-function finish(){stopA();cd=null;run=null;S.end=Date.now();S.pos=null;S.shown={};G.forEach(g=>{if(okG(g))S.shown[g]=true});S.n=todo()[0]||PARTS[P0()].q[0];if(S.only==null){const l=mem.get(CFG.id+'-log')||[];l.push([tot()-wrong().length,S.use||0,Date.now(),S.home?0:1,[0,1,2,3].map(i=>{const q=ALL.filter(n=>secOf(n)==i),w=wrong().filter(n=>secOf(n)==i).length;return[q.length-w,q.length]})]);mem.set(CFG.id+'-log',l.slice(-20))}S.t1=0;save();set('done')}
+function finish(){stopA();cd=null;run=null;S.end=Date.now();S.pos=null;S.shown={};G.forEach(g=>{if(okG(g))S.shown[g]=true});S.n=todo()[0]||PARTS[P0()].q[0];if(S.only==null){const l=mem.get(CFG.id+'-log')||[];l.push([tot()-wrong().length,S.use||0,Date.now(),S.home?0:1,[0,1,2,3].map(i=>{const q=ALL.filter(n=>secOf(n)==i),w=wrong().filter(n=>secOf(n)==i).length;return[q.length-w,q.length]}),wrong()]);mem.set(CFG.id+'-log',l.slice(-20))}S.t1=0;save();set('done')}
 let ck=0;function clock(){clearTimeout(ck);const c=$('clock'),on=S.t1&&!S.end&&S.mode!='start';c.hidden=!on;if(!on)return;const l=Math.ceil((S.t1-Date.now())/1000);if(l<=0){S.late=1;if($('dlg').open)$('dlg').close();finish();return}c.textContent=mmss(l);c.className=l<=60?'last':l<=300?'warn':'';ck=setTimeout(clock,500)}
 const wrong=()=>ALL.filter(n=>inO(n)&&!isOk(n,S.ans[n])),todo=()=>G.filter(g=>inO(g)&&(!okG(g)||S.flag[g]));
 const kindOf=()=>CFG.kinds.filter(k=>inO(k[1])).map(([t,a,b])=>{const L=ALL.filter(n=>n>=a&&n<=b);return{t,n:L.length,c:L.filter(n=>isOk(n,S.ans[n])).length}});

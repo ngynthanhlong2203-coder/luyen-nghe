@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Trang giáo viên - Luyện đề Hồ Thành</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f3f1,#131111);--card:light-dark(#fff,#221e1e);--ink:light-dark(#171313,#f3edec);--soft:light-dark(#5d5553,#bab0ae);--line:light-dark(#d9d2cf,#3f3837);--sel:light-dark(#fbeeee,#3a2224)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Lexend,system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;padding:14px max(16px,3vw);background:#a3161b;color:#fff}
+header b{font-size:19px}header a{color:#fff;min-height:44px;line-height:44px}header span{margin-left:auto}
+main{max-width:1240px;margin:0 auto;padding:20px max(16px,3vw) 40px;display:grid;gap:18px}
+.r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#a3161b;border-color:#a3161b;color:#fff;font-weight:600}
+.so{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.o{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.so b{display:block;font-size:30px;line-height:1.35}.o small{color:var(--soft)}
+.c{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+section{flex:999 1 620px;overflow-x:auto}aside{flex:1 1 340px}
+table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:4px 8px}th{color:var(--soft);font-weight:500}
+tbody tr{border-top:1px solid var(--line)}tr[aria-selected=true]{background:var(--sel)}
+td button{border:0;background:none;padding:0;font-weight:600;text-decoration:underline;text-align:left}
+.l{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:8px 0}.l div{flex:1}.l small{color:var(--soft)}
+h2{margin:0 0 8px;font-size:18px}
+[hidden]{display:none!important}
+</style></head><body>
+<header><b>Luyện đề IELTS Hồ Thành</b><a href="index.html">Về trang học</a><span id="ai"></span></header>
+<main>
+<div id="cua" class="o"><p id="tb">Đang kết nối...</p><button id="vao" hidden>Đăng nhập bằng Google</button></div>
+<div id="bang" hidden style="display:grid;gap:18px">
+<div class="r"><div class="r" id="lop"></div><span style="flex:1"></span><select id="ky" aria-label="Khoảng thời gian"><option value="7">7 ngày qua</option><option value="30">30 ngày qua</option><option value="0">Từ đầu</option></select><button id="moi">Tải lại</button><button id="xuat">Xuất file</button></div>
+<div class="so" id="so"></div>
+<div class="c"><section class="o"><div class="r"><h2 id="tl"></h2><span style="flex:1"></span><button id="nhac" aria-pressed="false">Chỉ bạn cần nhắc</button></div><table><thead><tr><th>Học sinh</th><th>Làm gần nhất</th><th>Số lượt</th><th>Reading</th><th>Listening</th><th>Tình trạng</th></tr></thead><tbody id="ds"></tbody></table></section><aside class="o" id="ct"></aside></div>
+</div>
+</main>
+<script src="tk.js"></script>
+<script type="module">
+const $=i=>document.getElementById(i),es=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),NG=864e5,LOP=['IE2601','IE2602','IE2603'];
+let f,BAI={},cls=LOP[0],HS=[],LU=[],chon=null,chiNhac=false,xem={};
+const bao=(m,nut)=>{$('tb').textContent=m;$('vao').hidden=!nut;$('cua').hidden=false;$('bang').hidden=true};
+const bai=k=>BAI[k]||[k,40,'?'];
+const ngay=t=>{if(!t)return'chưa có';const d=Math.floor((new Date().setHours(0,0,0,0)-new Date(t).setHours(0,0,0,0))/NG);return d<=0?'Hôm nay':d===1?'Hôm qua':d+' ngày trước'};
+const luc=t=>new Date(t).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+/* lượt đầu: lần làm sớm nhất của một bạn ở một bài */
+const dau=()=>{const m={};for(const x of[...LU].sort((a,b)=>a.luc-b.luc))m[x.uid+x.bai]??=x.luc;return x=>m[x.uid+x.bai]===x.luc};
+const pt=L=>L.length?Math.round(100*L.reduce((a,x)=>a+x.diem/bai(x.bai)[1],0)/L.length)+'%':'chưa có';
+function ve(){const k=+$('ky').value,tu=k?Date.now()-k*NG:0,D=dau(),trong=LU.filter(x=>x.luc>=tu);
+  const rows=HS.map(h=>{const t=trong.filter(x=>x.uid===h.id),gan=Math.max(0,...LU.filter(x=>x.uid===h.id).map(x=>x.luc));
+    return{h,n:t.length,gan,r:pt(t.filter(x=>D(x)&&bai(x.bai)[2]==='R')),l:pt(t.filter(x=>D(x)&&bai(x.bai)[2]==='L')),nhac:!gan||Date.now()-gan>7*NG}}).sort((a,b)=>a.h.ten.localeCompare(b.h.ten,'vi'));
+  xem={rows,trong,D};
+  $('lop').innerHTML=LOP.map(c=>`<button data-l="${c}" aria-pressed="${c===cls}">${c}</button>`).join('');
+  const dd=trong.filter(D);
+  $('so').innerHTML=[['Đã làm bài',rows.filter(r=>r.n).length+'/'+rows.length,'bạn có ít nhất 1 lượt'],['Số lượt',trong.length,'trong khoảng đang xem'],['Đúng trung bình',pt(dd),'tính theo lần làm đầu'],['Cần nhắc',rows.filter(r=>r.nhac).length,'quá 7 ngày chưa làm']].map(a=>`<div class="o">${a[0]}<b>${a[1]}</b><small>${a[2]}</small></div>`).join('');
+  $('tl').textContent='Học sinh lớp '+cls;
+  const hien=rows.filter(r=>!chiNhac||r.nhac);if(!hien.some(r=>r.h.id===chon))chon=hien[0]?.h.id||null;
+  $('ds').innerHTML=hien.map(r=>`<tr aria-selected="${r.h.id===chon}"><td><button data-h="${es(r.h.id)}">${es(r.h.ten)}</button></td><td>${ngay(r.gan)}</td><td>${r.n}</td><td>${r.r}</td><td>${r.l}</td><td>${r.nhac?'Cần nhắc':'Đều đặn'}</td></tr>`).join('')||`<tr><td colspan="6">${HS.length?'Không có bạn nào cần nhắc.':'Lớp này chưa có bạn nào đăng nhập.'}</td></tr>`;
+  const h=HS.find(x=>x.id===chon),L=trong.filter(x=>x.uid===chon).sort((a,b)=>b.luc-a.luc);
+  $('ct').innerHTML=h?`<h2>${es(h.ten)}</h2><p style="margin:0 0 8px;color:var(--soft);overflow-wrap:anywhere">${es(h.email)}</p>`+(L.map(x=>`<div class="l"><div><b>${es(bai(x.bai)[0])}</b><br><small>${luc(x.luc)} · ${D(x)?'lần đầu':'làm lại'} · ${x.giay==null?'tự nhập điểm':Math.max(1,Math.round(x.giay/60))+' phút'}${x.sai?.length?'<br>Sai câu: '+es(x.sai.join(', ')):''}</small></div><b>${+x.diem}/${+bai(x.bai)[1]}</b></div>`).join('')||'<p>Chưa có lượt nào trong khoảng này.</p>'):'<p>Chọn một bạn để xem bài đã làm.</p>'}
+async function tai(){const{d,db}=f,q=c=>d.getDocs(d.query(d.collection(db,c),d.where('lop','==',cls)));
+  const[a,b]=await Promise.all([q('hocsinh'),q('luot')]);HS=a.docs.map(s=>({id:s.id,...s.data()}));LU=b.docs.map(s=>s.data());$('cua').hidden=true;$('bang').hidden=false;ve()}
+const chay=()=>tai().catch(e=>bao(e.code==='permission-denied'?'Tài khoản này không phải tài khoản giáo viên.':'Chưa tải được dữ liệu. Thử lại sau.',false));
+$('lop').onclick=e=>{const c=e.target.dataset.l;if(c){cls=c;chon=null;chay()}};
+$('ds').onclick=e=>{const h=e.target.dataset.h;if(h){chon=h;ve()}};
+$('ky').onchange=ve;$('moi').onclick=chay;$('nhac').onclick=()=>{chiNhac=!chiNhac;$('nhac').setAttribute('aria-pressed',chiNhac);ve()};
+$('xuat').onclick=()=>{const o=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'},ten=Object.fromEntries(HS.map(h=>[h.id,h.ten]));
+  const R=[['Lớp','Học sinh','Bài','Điểm','Tổng câu','Phút','Lúc làm','Lần','Câu sai'],...[...xem.trong].sort((a,b)=>a.luc-b.luc).map(x=>[cls,ten[x.uid]||x.uid,bai(x.bai)[0],x.diem,bai(x.bai)[1],x.giay==null?'':Math.round(x.giay/60),new Date(x.luc).toLocaleString('vi-VN'),xem.D(x)?'lần đầu':'làm lại',(x.sai||[]).join(' ')])];
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+R.map(r=>r.map(o).join(',')).join('\r\n')],{type:'text/csv'}));a.download=`ket-qua-${cls}.csv`;a.click()};
+(async()=>{try{BAI=await(await fetch('bai.json',{cache:'no-store'})).json()}catch(e){}
+  try{f=await window.HTTK.nguoi()}catch(e){return bao('Chưa kết nối được Firebase.',false)}
+  const sau=()=>{const u=f.auth.currentUser;$('ai').textContent=u?u.email:'';if(!u)return bao('Đăng nhập bằng tài khoản giáo viên để xem lớp.',true);bao('Đang tải...',false);chay()};
+  $('vao').onclick=()=>{const p=new f.u.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});f.u.signInWithPopup(f.auth,p).then(sau).catch(e=>bao('Chưa đăng nhập được ('+(e.code||'?')+')',true))};
+  sau()})();
+</script>
+</body></html>

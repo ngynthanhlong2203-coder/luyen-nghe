@@ -8,3 +8,7 @@ m.addEventListener('click',e=>{if(e.target.closest('a')){mo(false);document.acti
 d.addEventListener('pointerleave',()=>d.classList.remove('dong'));d.addEventListener('focusin',()=>d.classList.remove('dong'));
 document.addEventListener('pointerdown',e=>{if(!d.contains(e.target))mo(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(d.classList.contains('mo')||d.contains(document.activeElement))){mo(false);d.classList.add('dong')}})})();
+/* ngày có luyện nghe chép: phần trăm tăng thì đánh dấu hôm nay, cho lịch trong Lộ trình của tôi */
+(()=>{const tong=()=>{let s=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^nghe-.+-v2$/.test(k))for(const v of Object.values((JSON.parse(localStorage.getItem(k))||{}).pc||{}))s+=+v||0}}catch(e){}return s};let cu=tong();
+const ghi=()=>{const m=tong();if(m<=cu){cu=m;return}cu=m;try{const d=new Date(),k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),L=JSON.parse(localStorage.getItem('ht-ngay'))||[];if(!L.includes(k))localStorage.setItem('ht-ngay',JSON.stringify([...L,k].slice(-730)))}catch(e){}};
+setInterval(ghi,5000);addEventListener('pagehide',ghi);document.addEventListener('visibilitychange',ghi)})();
